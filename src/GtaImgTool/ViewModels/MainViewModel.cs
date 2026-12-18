@@ -606,8 +606,8 @@ namespace GtaImgTool.ViewModels
                 StatusMessage = $"Replacing {entry.Name}...";
 
                 // Remove old entry and import new one with the same name
-                _archive.RemoveEntry(entry.Name);
-                _archive.ImportFile(dialog.FileName, entry.Name);
+                byte[] replacementData = File.ReadAllBytes(dialog.FileName);
+                _archive.WriteEntryData(entry.Name, replacementData);
 
                 RefreshEntries();
                 HasUnsavedChanges = true;
